@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "node16",
+    "moduleResolution": "node16",
+    "target": "es2022",
+    "noEmit": false,
+    "outDir": ".test-out",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": [
+    "src/types.ts",
+    "src/data/*.ts",
+    "test/*.ts"
+  ],
+  "exclude": [
+    ".test-out",
+    "node_modules"
+  ]
+}
