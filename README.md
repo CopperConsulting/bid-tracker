@@ -7,8 +7,7 @@ any procurement portal.** This is a working product, not a mockup — see
 [How it was verified here](#how-it-was-verified-here) and `PROOF.md` for the
 actual terminal output.
 
-Planned repo (not yet created, nothing pushed):
-`github.com/CopperConsulting/bid-tracker`
+Repo: `github.com/CopperConsulting/bid-tracker`
 (hub: `github.com/CopperConsulting/portfolio`).
 
 Location: `~/workspace/portfolio/react-native/` (this product was scaffolded
@@ -111,6 +110,8 @@ test results.
 
 ```
 App.tsx                    — list screen / detail screen, search, filter state
+Dockerfile                 — container-first web build (node build + nginx serve, port 80)
+.dockerignore              — build context exclusions (node_modules, dist, .git, …)
 src/types.ts               — Bid type, sample + ops statuses, status labels
 src/data/sampleBids.ts     — bundled fictional sample bids (clearly labeled)
 src/data/opsBids.ts        — ops JSON shape parser + validator
@@ -125,7 +126,35 @@ Navigation is plain state-based (list ↔ detail) using only core React Native �
 no navigation library — so the app has no extra native dependencies and runs
 in Expo Go as-is.
 
-## Run it on a device (Expo Go)
+## Run it in a container (Docker or Podman) — the default
+
+The container builds the web export (`npx expo export --platform web`)
+and serves the static `dist/` with nginx on port **80** inside the
+container. One image serves both engines; pick whichever you have.
+
+```bash
+# Docker
+docker build -t copper-bid-tracker .
+docker run --rm -p 8080:80 copper-bid-tracker
+
+# Podman
+podman build -t copper-bid-tracker .
+podman run --rm -p 8080:80 copper-bid-tracker
+```
+
+Then open **http://localhost:8080**.
+
+For live bids instead of the sample/demo mode, set the feed URL at build
+time (the app loads the ops bids file over HTTP at runtime — the file is
+never bundled into the image):
+
+```bash
+docker build --build-arg EXPO_PUBLIC_BID_FEED_URL=https://<your-feed-host>/bids.json -t copper-bid-tracker .
+```
+
+No secrets, keys, or credentials are in the image or in this repo.
+
+## Run it on a device (Expo Go) — alternative
 
 ```bash
 cd bid-tracker
@@ -144,7 +173,7 @@ EXPO_PUBLIC_BID_FEED_URL=https://<your-feed-host>/bids.json npx expo start
 For Android / iOS builds see the Expo docs (`eas build`); no build has been
 made or submitted.
 
-## Run it on the web (this machine)
+## Run it on the web (this machine) — alternative
 
 ```bash
 npm install
@@ -189,4 +218,4 @@ terminal output is in `PROOF.md`.
   claims, or testimonials anywhere in this repo.
 - No personal name of the owner appears in any file, code, or comment — only
   "Copper Consulting Agency" / "the owner".
-- Nothing in this repo has been pushed to GitHub or anywhere else.
+- This repo is live at `github.com/CopperConsulting/bid-tracker`.

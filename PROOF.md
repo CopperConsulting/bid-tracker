@@ -222,6 +222,35 @@ only; that earlier test is superseded by section 4b.
   was already satisfied — no second move was needed). No path in README.md
   in README.md or PROOF.md references the old scaffold directory.
 
+## 7. Dec 6 sweep — Ollama audit + container-first — carried forward (unchanged)
+
+### 7a. Ollama audit — NONE
+
+Grep over the whole tree (excluding `node_modules/`, `dist/`, `.git/`)
+for `ollama`, `11434`, `localhost`: **0 matches**. This repo has no AI
+at all — no AI backend, no model call, no local-model default. Rule 1
+required no change.
+
+### 7b. Container-first — Dockerfile unchanged, image NOT build-verified
+
+`Dockerfile` (multi-stage: `node:20-alpine` builds
+`npx expo export --platform web`; `nginx:alpine` serves the static
+`dist/` on port **80**; optional `EXPO_PUBLIC_BID_FEED_URL` build arg
+bakes a live feed URL into the export, sample/demo mode when unset)
+plus `.dockerignore` are unchanged by this scrub. README still documents
+the container path first (`docker build/run` and `podman build/run`,
+`-p 8080:80`, http://localhost:8080) with the native Expo Go / local web
+flows as alternatives. No secrets, keys, or credentials in any file or
+No `compose.yaml` — single static web export.
+
+Verification on this machine: `npm install` exit 0, `npx tsc --noEmit`
+exit 0, `npx expo export --platform web` exit 0 (same 470 KB bundle,
+hash `index-57ace6c12341fa0eeeb9a39c7cc7d7eb.js` as the earlier verified
+export). The container image itself is **NOT build-verified**: `which
+docker podman` finds **no container engine on this machine**, and no
+engine was installed. Do not claim the image builds until it is built
+on a machine with Docker or Podman.
+
 ## What was NOT verified here
 
 - Running on a physical phone or Android emulator (none exists in this
