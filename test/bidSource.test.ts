@@ -1,6 +1,8 @@
 // Unit tests for the bid loader (src/data/bidSource.ts): sample fallback
 // when no feed is configured, live mode when the feed serves the bundled
 // SAMPLE ops fixture, and sample fallback when the feed fails. All bid
+// IDs, agencies, titles, and dates in the fixture are invented sample
+// data — no real bid data is in this repo.
 //
 // The loader reads EXPO_PUBLIC_BID_FEED_URL once, at module load, so the
 // live-mode cases run in a fresh node subprocess with a stubbed global
